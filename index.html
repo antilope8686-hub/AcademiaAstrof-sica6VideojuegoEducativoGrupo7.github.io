@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Astrofísica 6 - Videojuego Educativo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Inicializando Academia Astrofísica 6...</p>
+            <div class="loading-progress">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container" id="main-container" style="display: none;">
+        <!-- Encabezado con navegación -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1><i class="fas fa-rocket"></i> ACADEMIA ASTROFÍSICA 6</h1>
+                <p class="subtitle">Entrenamiento de Élite en Leyes de Newton</p>
+            </div>
+            <div class="header-right">
+                <div class="player-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="player-data">
+                        <span class="player-name" id="player-name">Cadete</span>
+                        <span class="player-level" id="player-level">Nivel: 1</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de progreso -->
+        <div class="global-progress">
+            <div class="progress-label">
+                <span>Progreso General</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="global-progress-fill"></div>
+            </div>
+            <div class="xp-display">
+                <i class="fas fa-star"></i> <span id="xp-count">0</span> XP
+            </div>
+        </div>
+
+        <!-- Área principal de contenido -->
+        <main class="game-content">
+            <!-- Panel izquierdo: Narrativa y Misión Actual -->
+            <section class="narrative-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-scroll"></i> DIARIO DE MISIÓN</h2>
+                    <button class="sound-toggle" id="sound-toggle">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+                <div class="narrative-content" id="narrative-text">
+                    <div class="mission-briefing">
+                        <h3><i class="fas fa-satellite"></i> BRIEFING INICIAL</h3>
+                        <p>¡Bienvenido, cadete! La Academia Astrofísica 6 te necesita. El sistema solar enfrenta una crisis de estabilidad orbital y solo dominando las Leyes de Newton podremos restaurar el equilibrio.</p>
+                        <p>Como nuevo recluta, deberás completar 4 misiones críticas que pondrán a prueba tu comprensión de las fuerzas que gobiernan el universo. Cada misión te acercará al título de <strong>Comandante Astrofísico</strong>.</p>
+                        <p>Tu progreso se guardará automáticamente. ¡Buena suerte, cadete!</p>
+                    </div>
+                </div>
+                <div class="current-mission" id="current-mission">
+                    <h3><i class="fas fa-bullseye"></i> MISIÓN ACTUAL</h3>
+                    <p id="mission-description">Selecciona tu primera misión del panel derecho.</p>
+                    <div class="mission-objectives" id="mission-objectives">
+                        <!-- Objetivos se cargan dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel central: Misiones y Simuladores -->
+            <section class="missions-panel">
+                <div class="missions-grid" id="missions-container">
+                    <!-- Las misiones se cargan dinámicamente con JavaScript -->
+                </div>
+                
+                <!-- Panel de Simuladores -->
+                <div class="simulators-panel">
+                    <h3><i class="fas fa-flask"></i> LABORATORIO VIRTUAL</h3>
+                    <div class="simulators-grid">
+                        <div class="simulator-card" onclick="openSimulator('phet')">
+                            <div class="simulator-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <h4>Simulador PhET</h4>
+                            <p>Fuerzas y Movimiento</p>
+                            <span class="simulator-status">Disponible</span>
+                        </div>
+                        <div class="simulator-card" onclick="openSimulator('universe')">
+                            <div class="simulator-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h4>Universe Sandbox</h4>
+                            <p>Sistemas Planetarios</p>
+                            <span class="simulator-status">Disponible</span>
+                        </div>
+                        <div class="simulator-card" onclick="openSimulator('algodoo')">
+                            <div class="simulator-icon">
+                                <i class="fas fa-shapes"></i>
+                            </div>
+                            <h4>Algodoo</h4>
+                            <p>Física 2D</p>
+                            <span class="simulator-status">Disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel derecho: Logros y Progreso -->
+            <section class="achievements-panel">
+                <div class="achievements-header">
+                    <h2><i class="fas fa-trophy"></i> LOGROS</h2>
+                    <button class="btn-small" onclick="resetProgress()">Reiniciar</button>
+                </div>
+                <div class="achievements-list" id="achievements-list">
+                    <!-- Logros se cargan dinámicamente -->
+                </div>
+                
+                <!-- PLE Integrado -->
+                <div class="ple-panel">
+                    <h3><i class="fas fa-book-open"></i> ENTORNO DE APRENDIZAJE</h3>
+                    <div class="ple-links">
+                        <a href="https://sites.google.com/view/academia-astrofisica-grupo7/home" target="_blank" class="ple-link">
+                            <i class="fas fa-home"></i> Portada Principal
+                        </a>
+                        <a href="https://drive.google.com/file/d/13aSTKpLu6fDe8wGdA9EPoXihsDDyn2oP/view" target="_blank" class="ple-link">
+                            <i class="fas fa-video"></i> Video Leyes de Newton
+                        </a>
+                        <a href="https://docs.google.com/presentation/d/1FJrjVTSLyjcvyaWTrS8DzWU0c16-LW3P/edit" target="_blank" class="ple-link">
+                            <i class="fas fa-presentation"></i> Presentación
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1PnftQgRiQjG5UBXQpAoP7tk6bIoXciQn" target="_blank" class="ple-link">
+                            <i class="fas fa-folder-open"></i> Recursos Completos
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer con controles -->
+        <footer class="game-footer">
+            <div class="footer-controls">
+                <button class="btn-control" onclick="toggleHelp()">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </button>
+                <button class="btn-control" onclick="saveGame()">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+                <button class="btn-control" onclick="exportProgress()">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <div class="version">v1.0 - Academia Astrofísica 6</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para simuladores -->
+    <div id="simulator-modal" class="modal">
+        <div class="modal-content simulator-modal">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="simulator-title">Simulador</h2>
+            </div>
+            <div class="modal-body" id="simulator-frame">
+                <!-- Aquí se carga el iframe del simulador -->
+            </div>
+            <div class="modal-footer">
+                <p class="simulator-instructions" id="simulator-instructions">
+                    Completa la actividad en el simulador y regresa para registrar tus resultados.
+                </p>
+                <div class="simulator-actions">
+                    <button class="btn" onclick="completeSimulatorActivity()">
+                        <i class="fas fa-check"></i> Completar Actividad
+                    </button>
+                    <button class="btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para minijuegos -->
+    <div id="minigame-modal" class="modal">
+        <div class="modal-content minigame-modal">
+            <span class="close-btn" onclick="closeMinigame()">&times;</span>
+            <div id="minigame-content">
+                <!-- Contenido del minijuego se carga aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de ayuda -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content help-modal">
+            <span class="close-btn" onclick="closeHelp()">&times;</span>
+            <h2><i class="fas fa-info-circle"></i> GUÍA DEL CADETE</h2>
+            <div class="help-content">
+                <h3>Cómo jugar:</h3>
+                <ol>
+                    <li>Completa las misiones en orden para desbloquear nuevas habilidades</li>
+                    <li>Usa los simuladores externos para experimentar con las Leyes de Newton</li>
+                    <li>Responde las preguntas después de cada simulación</li>
+                    <li>Gana XP y sube de nivel para desbloquear logros</li>
+                    <li>Tu progreso se guarda automáticamente en tu navegador</li>
+                </ol>
+                <h3>Recursos disponibles:</h3>
+                <ul>
+                    <li><strong>Portada Principal:</strong> Acceso a todos los componentes del proyecto</li>
+                    <li><strong>Video Educativo:</strong> Explicación de las Leyes de Newton</li>
+                    <li><strong>Presentación:</strong> Material de estudio complementario</li>
+                    <li><strong>Recursos Completos:</strong> Carpeta con todos los materiales</li>
+                </ul>
+                <p class="help-tip"><i class="fas fa-lightbulb"></i> <strong>Consejo:</strong> Completa todas las misiones para convertirte en Comandante Astrofísico</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio para efectos de sonido -->
+    <audio id="sound-click" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sound-success" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sound-complete" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
